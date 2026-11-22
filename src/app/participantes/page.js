@@ -46,6 +46,9 @@ export default function ParticipantesPage() {
   };
 
   const getBadgeInfo = (c) => {
+    if (Number(c.id) === 24 || c.nick?.toUpperCase().includes('CUBILLA')) {
+      return { text: '👑 GRAN CAMPEÓN', className: 'badge-campeon' };
+    }
     if (c.tipo === 'influencer') {
       return { text: '🎙️ INFLUENCER', className: 'badge-influencer' };
     }
@@ -212,12 +215,12 @@ export default function ParticipantesPage() {
           <span className="label-text">PARTICIPANTES</span>
           <span className="label-line"></span>
         </div>
-        <h2 className="section-title centered">Conocé a los que<br /><em>van a competir</em></h2>
-        <p className="section-sub centered">Campeones de microtorneos e influencers confirmados para la Gran Final. Votá a tu favorito.</p>
+        <h2 className="section-title centered">Los 16 Protagonistas<br /><em>que hicieron historia</em></h2>
+        <p className="section-sub centered">Los campeones de los microtorneos callejeros e influencers que compitieron en la Gran Final del PES6 ARENA en Garín.</p>
 
-        <div className="voting-notice">
-          <span>⚡</span>
-          <span>Votación activa — 2 votos por dispositivo cada 24 horas</span>
+        <div className="voting-notice" style={{ background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 170, 0, 0.2))', border: '1px solid var(--gold)', color: 'var(--gold)' }}>
+          <span>🏆</span>
+          <span><strong>Torneo Finalizado:</strong> ¡Felicitaciones a CUBILLA (Inter de Milán), Gran Campeón del PES6 ARENA 2026!</span>
         </div>
 
         <div className="clasificados-grid">
@@ -226,12 +229,16 @@ export default function ParticipantesPage() {
               const { name, team } = getNickAndEquipo(c);
               const badge = getBadgeInfo(c);
               const isInfluencer = c.tipo === 'influencer';
+              const isGrandChampion = Number(c.id) === 24 || c.nick?.toUpperCase().includes('CUBILLA');
               return (
                 <div
                   key={c.id}
-                  className={`champion-card ${isInfluencer ? 'champion-card-influencer' : ''} fade-in visible`}
+                  className={`champion-card ${isInfluencer ? 'champion-card-influencer' : ''} ${isGrandChampion ? 'champion-card-grand-winner' : ''} fade-in visible`}
                   onClick={() => setSelectedChampion(c)}
-                  style={{ cursor: 'pointer' }}
+                  style={{
+                    cursor: 'pointer',
+                    ...(isGrandChampion ? { border: '2px solid var(--gold)', boxShadow: '0 0 25px rgba(255, 215, 0, 0.45)' } : {})
+                  }}
                 >
                   <div className={`champion-badge ${badge.className}`}>{badge.text}</div>
                   {c.foto ? (
@@ -240,7 +247,7 @@ export default function ParticipantesPage() {
                   <div className="champion-photo-placeholder" style={{ display: c.foto ? 'none' : 'flex' }}>🎮</div>
 
                   <div className="champion-info">
-                    <div className="champion-nick">{name}</div>
+                    <div className="champion-nick">{name} {isGrandChampion && '👑'}</div>
                     <div className="champion-desc" style={{ color: 'var(--gold)', textTransform: 'uppercase', fontWeight: 600, letterSpacing: '1.5px', fontSize: '0.8rem', marginTop: '0.2rem' }}>{team || 'Sin Equipo'}</div>
                     <div className="vote-btns" style={{ marginTop: '0.75rem' }}>
                       <button className="vote-btn like" onClick={(e) => { e.stopPropagation(); handleVote(c.id, 'like'); }}>
@@ -352,6 +359,11 @@ export default function ParticipantesPage() {
 
                 <div className="details-right">
                   <div className="details-title">
+                    {(Number(selectedChampion.id) === 24 || selectedChampion.nick?.toUpperCase().includes('CUBILLA')) && (
+                      <div style={{ background: 'linear-gradient(135deg, #FFD700, #ffaa00)', color: '#000', padding: '4px 12px', borderRadius: '4px', fontWeight: 900, fontSize: '0.75rem', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px', display: 'inline-block' }}>
+                        👑 GRAN CAMPEÓN DEL PES6 ARENA 2026
+                      </div>
+                    )}
                     <h2>{name}</h2>
                     <div className="team">{team || 'Sin Equipo'}</div>
                     {selectedChampion.desc_text && (

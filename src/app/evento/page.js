@@ -45,23 +45,17 @@ export default function EventoPage() {
         <div className="evento-hero-content">
           <div className="section-label">
             <span className="label-line"></span>
-            <span className="label-text">EL EVENTO ANUAL</span>
+            <span className="label-text">EDICIÓN 2026 · FINALIZADA</span>
             <span className="label-line"></span>
           </div>
-          <h1 className="section-title centered">La Pasión del PES<br /><em>como nunca antes</em></h1>
-          <p className="hero-sub">📅 Domingo 22 de Noviembre · Inicia 12:00 HS · 📍 Microestadio de Garín</p>
+          <h1 className="section-title centered">Una Jornada Histórica<br /><em>para el PES 6 Argentino</em></h1>
+          <p className="hero-sub">Celebrado el Domingo 22 de Noviembre de 2026 · Microestadio de Garín</p>
           <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
-            <a
-              href="https://maps.app.goo.gl/xgT5NWWxgguvCuZa7"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-google-maps-hero"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>CÓMO LLEGAR (GOOGLE MAPS)</span>
-            </a>
-            <div style={{ background: 'rgba(255, 215, 0, 0.12)', border: '1px solid var(--gold)', padding: '0.65rem 1.5rem', borderRadius: '50px', fontWeight: 'bold', color: 'var(--gold)', letterSpacing: '0.5px' }}>
-              🎟️ ENTRADA: 1 Alimento No Perecedero
+            <div style={{ background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 170, 0, 0.25))', border: '2px solid var(--gold)', padding: '0.75rem 1.6rem', borderRadius: '50px', fontWeight: 900, color: 'var(--gold)', letterSpacing: '1px', fontSize: '0.95rem', boxShadow: '0 0 20px rgba(255, 215, 0, 0.25)' }}>
+              👑 GRAN CAMPEÓN: CUBILLA (INTER DE MILÁN)
+            </div>
+            <div style={{ background: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.2)', padding: '0.75rem 1.4rem', borderRadius: '50px', fontWeight: 'bold', color: 'var(--grey-light)', fontSize: '0.85rem' }}>
+              ❤️ Cientos de alimentos no perecederos donados
             </div>
           </div>
         </div>
@@ -71,22 +65,22 @@ export default function EventoPage() {
       <section className="section-experiencia" style={{ paddingBottom: '2rem' }}>
         <div className="section-label">
           <span className="label-line"></span>
-          <span className="label-text">JORNADA COMPLETA</span>
+          <span className="label-text">RESUMEN DE LA JORNADA</span>
           <span className="label-line"></span>
         </div>
-        <h2 className="section-title centered">Un evento para<br /><em>vivir todo el día</em></h2>
-        <p className="section-sub centered">Desde el mediodía, el Microestadio se convierte en el epicentro gamer y futbolero.</p>
+        <h2 className="section-title centered">Un día inolvidable<br /><em>para toda la comunidad</em></h2>
+        <p className="section-sub centered">El Microestadio de Garín fue el epicentro de una fiesta multitudinaria que unió generaciones.</p>
 
         <div className="experiencia-grid" style={{ marginTop: '2.5rem' }}>
           <div className="experiencia-card fade-in" style={{ borderLeft: '4px solid var(--gold)' }}>
-            <div className="experiencia-icon">🕛</div>
-            <h3>12:00 HS — Apertura de Puertas</h3>
-            <p>Recorré el evento, disfrutá de los stands, probá diferentes videojuegos, conocé cosplayers, sacate fotos y disfrutá de los shows en vivo.</p>
+            <div className="experiencia-icon">🏟️</div>
+            <h3>Multitud en el Microestadio</h3>
+            <p>Miles de personas disfrutaron de los stands, probaron videojuegos retro, conocieron cosplayers y compartieron la pasión por el fútbol digital.</p>
           </div>
           <div className="experiencia-card fade-in" style={{ borderLeft: '4px solid var(--red)' }}>
-            <div className="experiencia-icon">⚽</div>
-            <h3>15:00 HS — Torneo de PES 6</h3>
-            <p>Los campeones de nuestros torneos callejeros + influencers se enfrentan en el escenario principal frente a la multitud.</p>
+            <div className="experiencia-icon">🏆</div>
+            <h3>La Coronación de CUBILLA</h3>
+            <p>En un torneo inolvidable y con partidos épicos, CUBILLA representando al Inter de Milán se impuso en el escenario principal y levantó la copa de Campeón.</p>
           </div>
         </div>
       </section>

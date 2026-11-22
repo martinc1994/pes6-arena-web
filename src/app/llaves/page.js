@@ -295,12 +295,12 @@ export default function LlavesPage() {
       <section className="section-llaves-hero" style={{ paddingTop: isAdminLoggedIn ? '9.5rem' : '7rem', textAlign: 'center', paddingBottom: '2rem' }}>
         <div className="section-label">
           <span className="label-line"></span>
-          <span className="label-text">OCTAVOS DE FINAL · MATA MATA</span>
+          <span className="label-text">EDICIÓN 2026 · TORNEO FINALIZADO</span>
           <span className="label-line"></span>
         </div>
-        <h1 className="section-title centered">Cuadro de Llaves<br /><em>Rumbo a la Gloria</em></h1>
+        <h1 className="section-title centered">Cuadro de Llaves<br /><em>CUBILLA es el Campeón</em></h1>
         <p className="section-sub centered">
-          16 participantes clasificados. 8 cruces mano a mano. Un solo campeón en el Microestadio de Garín.
+          Los 16 participantes dejaron todo en el Microestadio de Garín. CUBILLA con el Inter de Milán conquistó la gloria eterna en el PES6 ARENA 2026.
         </p>
 
         {/* Barra de Controles de Administrador */}

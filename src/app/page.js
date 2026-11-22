@@ -221,7 +221,7 @@ export default function Home() {
       <div className="portada-content">
         <div className="hero-eyebrow">
           <span className="dot red"></span>
-          <span>20 años después, el PES6 más vivo que nunca</span>
+          <span>EDICIÓN 2026 · EL TORNEO QUE HIZO HISTORIA EN GARÍN</span>
           <span className="dot red"></span>
         </div>
 
@@ -239,88 +239,75 @@ export default function Home() {
             rel="noopener noreferrer"
             className="kick-stream-pill"
           >
-            <span className="kick-live-pulse"></span>
+            <span className="kick-live-pulse" style={{ background: '#53fc18', boxShadow: '0 0 10px #53fc18' }}></span>
             <span className="kick-pill-logo">KICK</span>
             <span className="kick-pill-sep">·</span>
             <span className="kick-pill-name">VALENFULVO</span>
-            <span className="kick-pill-badge">CANAL EN VIVO</span>
+            <span className="kick-pill-badge">REVIVÍ LA TRANSMISIÓN</span>
             <span className="kick-pill-arrow">→</span>
           </a>
         </div>
 
-        {/* Contenedor del Evento y Cuenta Regresiva */}
+        {/* Banner Oficial de Campeón Consagrado y Evento Finalizado */}
         <div className="hero-event-container">
-          <div className="hero-event-box" style={{ marginBottom: 0 }}>
-            <div className="event-date-block">
-              <span className="event-day">22</span>
-              <div className="event-detail">
-                <span className="event-month">NOVIEMBRE</span>
-                <span className="event-year">2026 · 12:00 HS</span>
-              </div>
+          <div className="champion-portada-card fade-in">
+            <div className="champion-portada-badge">
+              <span>👑 ¡TORNEO FINALIZADO · CAMPEÓN DEL PES6 ARENA 2026!</span>
             </div>
-            <div className="event-divider"></div>
-            <div className="event-place-block">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <div>
-                <span className="event-place">MICROESTADIO</span>
-                <span className="event-city">Garín, Buenos Aires</span>
-              </div>
-            </div>
-          </div>
 
-          {/* Caja de Cuenta Regresiva Adaptativa */}
-          <div className="hero-countdown-box">
-            <div className="countdown-header">
-              <span className="kick-live-pulse" style={{ background: 'var(--gold)', boxShadow: '0 0 8px var(--gold)' }}></span>
-              <span className="countdown-live-badge">
-                {countdown?.isLive ? '¡EL EVENTO YA ESTÁ EN VIVO!' : 'CUENTA REGRESIVA PARA EL EVENTO · INICIA 12:00 HS'}
-              </span>
-            </div>
-            <div className="countdown-tiles">
-              <div className="countdown-tile">
-                <span className="countdown-digit">{countdown ? String(countdown.days).padStart(2, '0') : '00'}</span>
-                <span className="countdown-unit">Días</span>
+            <div className="champion-portada-inner">
+              <div className="champion-portada-avatar-col">
+                <div className="champion-portada-avatar-glow"></div>
+                <img
+                  src="/campeones/1794667213763.jpeg"
+                  alt="CUBILLA - Campeón PES6 Arena"
+                  className="champion-portada-avatar"
+                />
+                <span className="champion-portada-trophy">🏆</span>
               </div>
-              <span className="countdown-colon">:</span>
-              <div className="countdown-tile">
-                <span className="countdown-digit">{countdown ? String(countdown.hours).padStart(2, '0') : '00'}</span>
-                <span className="countdown-unit">Horas</span>
-              </div>
-              <span className="countdown-colon">:</span>
-              <div className="countdown-tile">
-                <span className="countdown-digit">{countdown ? String(countdown.minutes).padStart(2, '0') : '00'}</span>
-                <span className="countdown-unit">Min</span>
-              </div>
-              <span className="countdown-colon">:</span>
-              <div className="countdown-tile">
-                <span className="countdown-digit">{countdown ? String(countdown.seconds).padStart(2, '0') : '00'}</span>
-                <span className="countdown-unit">Seg</span>
+
+              <div className="champion-portada-info-col">
+                <span className="champion-portada-tag">GLORIA ETERNA · 22 NOVIEMBRE 2026</span>
+                <h2 className="champion-portada-name">CUBILLA</h2>
+                <div className="champion-portada-team">
+                  <span className="champion-portada-team-badge">⚽ INTER DE MILÁN</span>
+                  <span className="champion-portada-city">📍 San Francisco Solano</span>
+                </div>
+                <p className="champion-portada-quote">
+                  "El campeón del torneo online se consagró ante una multitud en el Microestadio Municipal de Garín como el rey indiscutido del PES6 ARENA 2026."
+                </p>
               </div>
             </div>
 
-            {/* Botón de Google Maps */}
-            <div style={{ textAlign: 'center', marginTop: '0.85rem' }}>
-              <a
-                href="https://maps.app.goo.gl/xgT5NWWxgguvCuZa7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="countdown-maps-btn"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>UBI EN MAPS →</span>
-              </a>
+            <div className="champion-portada-footer">
+              <div className="champion-portada-detail-item">
+                <span className="c-label">Estadio</span>
+                <span className="c-val">Microestadio Garín</span>
+              </div>
+              <div className="c-sep"></div>
+              <div className="champion-portada-detail-item">
+                <span className="c-label">Participantes</span>
+                <span className="c-val">16 Guerreros</span>
+              </div>
+              <div className="c-sep"></div>
+              <div className="champion-portada-detail-item">
+                <span className="c-label">Transmisión</span>
+                <a href="https://kick.com/valenfulvo" target="_blank" rel="noopener noreferrer" className="c-link">
+                  Kick.com/valenfulvo ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <p className="hero-sub">El evento más grande de PES6.<br />16 participantes, un solo trono.</p>
+        <p className="hero-sub">El evento más grande de la historia del PES6.<br />16 participantes que dejaron la vida y un campeón eterno.</p>
 
         <div className="portada-buttons">
           <Link href="/evento" className="portada-btn">
             <div className="portada-btn-icon">🏟️</div>
             <div className="portada-btn-text">
-              <span className="portada-btn-title">INFO DEL EVENTO</span>
-              <span className="portada-btn-desc">Conocé todo sobre el PESARENA</span>
+              <span className="portada-btn-title">RESUMEN DEL EVENTO</span>
+              <span className="portada-btn-desc">Postales y detalles de la gran jornada en Garín</span>
             </div>
             <div className="portada-btn-arrow">→</div>
           </Link>
@@ -328,8 +315,8 @@ export default function Home() {
           <Link href="/participantes" className="portada-btn">
             <div className="portada-btn-icon">🎮</div>
             <div className="portada-btn-text">
-              <span className="portada-btn-title">CONOCÉ A LOS PARTICIPANTES</span>
-              <span className="portada-btn-desc">Votá y descubrí quiénes compiten</span>
+              <span className="portada-btn-title">LOS PARTICIPANTES</span>
+              <span className="portada-btn-desc">Los 16 protagonistas que hicieron historia</span>
             </div>
             <div className="portada-btn-arrow">→</div>
           </Link>
@@ -337,8 +324,8 @@ export default function Home() {
           <Link href="/llaves" className="portada-btn" style={{ borderColor: 'rgba(255, 215, 0, 0.4)' }}>
             <div className="portada-btn-icon">⚡</div>
             <div className="portada-btn-text">
-              <span className="portada-btn-title" style={{ color: 'var(--gold)' }}>LLAVES DEL TORNEO</span>
-              <span className="portada-btn-desc">Mirá el cuadro y los cruces de Octavos</span>
+              <span className="portada-btn-title" style={{ color: 'var(--gold)' }}>CUADRO Y CAMPEÓN</span>
+              <span className="portada-btn-desc">Mirá los cruces y la consagración de CUBILLA</span>
             </div>
             <div className="portada-btn-arrow">→</div>
           </Link>
@@ -347,9 +334,9 @@ export default function Home() {
         <div className="hero-stats">
           <div className="stat"><span className="stat-n">16</span><span className="stat-l">Participantes</span></div>
           <div className="stat-sep"></div>
-          <div className="stat"><span className="stat-n">1</span><span className="stat-l">Gran Final</span></div>
+          <div className="stat"><span className="stat-n">1</span><span className="stat-l">Campeón: CUBILLA</span></div>
           <div className="stat-sep"></div>
-          <div className="stat"><span className="stat-n">🔥</span><span className="stat-l">Experiencia Única</span></div>
+          <div className="stat"><span className="stat-n">🏆</span><span className="stat-l">PES6 ARENA 2026</span></div>
         </div>
 
         <div className="portada-footer-inner" style={{ flexDirection: 'column', alignItems: 'center', gap: '0.8rem' }}>
