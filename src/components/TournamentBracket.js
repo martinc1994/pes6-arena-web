@@ -146,7 +146,7 @@ export default function TournamentBracket({
       <div className="bracket-status-header">
         <div className="bracket-badge-status">
           {campeon ? (
-            <span className="badge-definitivo" style={{ background: 'linear-gradient(135deg, #FFD700, #ff8c00)' }}>
+            <span className="badge-definitivo" style={{ background: 'linear-gradient(135deg, #FFD700, #ff8c00)', color: '#000', padding: '4px 12px', borderRadius: '6px', fontWeight: 900, letterSpacing: '1px' }}>
               👑 ¡TORNEO FINALIZADO · CAMPEÓN CONSAGRADO!
             </span>
           ) : isDefinitive ? (
@@ -162,7 +162,7 @@ export default function TournamentBracket({
 
       {/* Showcase de Campeón si ya fue definido */}
       {campeon && (
-        <div className="bracket-champion-showcase-box fade-in">
+        <div className="bracket-champion-showcase-box">
           <div className="champion-aura"></div>
           <div className="champion-trophy-top">🏆</div>
           <span className="champion-title-tag">CAMPEÓN DEL PES6 ARENA 2026</span>

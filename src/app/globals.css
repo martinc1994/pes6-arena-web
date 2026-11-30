@@ -2874,16 +2874,16 @@ section { padding: 6rem 2rem; }
 .champion-portada-avatar-col {
   position: relative;
   flex-shrink: 0;
-  width: 115px;
-  height: 115px;
+  width: 160px;
+  height: 195px;
   margin: 0 auto;
 }
 
 .champion-portada-avatar-glow {
   position: absolute;
   inset: -6px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.7) 0%, transparent 70%);
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, transparent 70%);
   animation: pulse 2.5s infinite;
 }
 
@@ -2891,20 +2891,21 @@ section { padding: 6rem 2rem; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 3px solid var(--gold);
   position: relative;
   z-index: 1;
   background: #000;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
 }
 
 .champion-portada-trophy {
   position: absolute;
-  bottom: -6px;
-  right: -4px;
-  font-size: 1.85rem;
+  top: -12px;
+  right: -10px;
+  font-size: 2rem;
   z-index: 2;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9));
 }
 
 .champion-portada-info-col {
@@ -3426,20 +3427,22 @@ section { padding: 6rem 2rem; }
   margin-bottom: 1rem;
 }
 .champion-avatar-wrap {
-  width: 100px;
-  height: 100px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
+  width: 160px;
+  height: 195px;
+  margin: 0 auto 1.25rem;
+  border-radius: 14px;
   position: relative;
   border: 3px solid var(--gold);
-  box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.45);
   background: #000;
+  overflow: visible;
 }
 .champion-avatar-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
+  object-position: top center;
+  border-radius: 11px;
 }
 .champion-avatar-fallback {
   width: 100%;

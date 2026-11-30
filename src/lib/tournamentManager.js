@@ -7,8 +7,8 @@ export function buildTournamentTree(baseOctavos = [], savedState = {}) {
                           baseOctavos.find(m => m.p1 && Number(m.p1.id) === 24)?.p1 || {
     id: 24,
     nick: "CUBILLA",
-    desc_text: "Campeón PES6 Arena",
-    foto: "/campeones/1794667213763.jpeg",
+    desc_text: "👑 Gran Campeón PES6 Arena 2026",
+    foto: "/campeones/cubilla-campeon.jpg",
     equipo: "INTER",
     tipo: "campeon"
   };

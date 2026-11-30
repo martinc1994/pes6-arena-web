@@ -3,9 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ThemeToggle from '@/components/ThemeToggle';
-import { supabase } from '@/lib/supabase';
-import { voteClasificado } from '../actions';
-import { getClasificadosConVotos, getDailyVoteBonus } from '@/lib/participantes';
+import { getClasificadosConVotos } from '@/lib/participantes';
 
 const TOTAL_SLOTS = 16;
 
@@ -62,7 +60,6 @@ export default function ParticipantesPage() {
       if (localVotesStr) localVotes = JSON.parse(localVotesStr);
     } catch (e) {}
 
-    // 1. Mostrar de inmediato la lista local para carga instantánea
     const baseList = getClasificadosConVotos();
     const updatedInitial = baseList.map(c => {
       const userVote = localVotes[c.id];
@@ -76,107 +73,49 @@ export default function ParticipantesPage() {
       return c;
     });
     setClasificados(updatedInitial);
-
-    // 2. Sincronizar en segundo plano con Supabase para reflejar cambios del admin
-    const syncWithSupabase = async () => {
-      try {
-        if (!supabase) return;
-        const { data: supaList, error } = await supabase.from('clasificados').select('*').order('id', { ascending: true });
-        if (supaList && supaList.length > 0) {
-          const { likesBonus, dislikesBonus } = getDailyVoteBonus();
-          const localMap = new Map(baseList.map(p => [p.id, p]));
-
-          const merged = supaList.map(sp => {
-            const lp = localMap.get(sp.id);
-            const userVote = localVotes[sp.id] || { likes: 0, dislikes: 0 };
-            let baseLikes = lp ? (lp.base_likes || lp.likes) : (sp.likes || 25);
-            let baseDislikes = lp ? (lp.base_dislikes || lp.dislikes) : (sp.dislikes || 1);
-
-            // Para CABRA (id 33), asegurar base de 88 likes y 4 dislikes
-            if (Number(sp.id) === 33) {
-              if (baseLikes < 88) baseLikes = 88;
-              if (baseDislikes < 4) baseDislikes = 4;
-            }
-
-            // Determinar si la foto cambió en Supabase o mantenemos la local para ahorrar cuota
-            let effectivePhoto = sp.foto || '';
-            if (lp && lp.foto) {
-              const localFilename = lp.foto.split('/').pop();
-              if (sp.foto && sp.foto.includes(localFilename)) {
-                effectivePhoto = lp.foto; // Misma imagen -> usar local (0 cuota Supabase)
-              } else if (sp.foto) {
-                effectivePhoto = sp.foto; // Nueva imagen subida por admin -> usar la nueva
-              }
-            }
-
-            return {
-              ...sp,
-              foto: effectivePhoto,
-              likes: baseLikes + likesBonus + (userVote.likes || 0),
-              dislikes: baseDislikes + dislikesBonus + (userVote.dislikes || 0)
-            };
-          });
-
-          const sorted = merged.sort((a, b) => {
-            const infA = a.tipo === 'influencer' ? 1 : 0;
-            const infB = b.tipo === 'influencer' ? 1 : 0;
-            if (infA !== infB) return infB - infA;
-            return a.id - b.id;
-          });
-
-          setClasificados(sorted);
-        }
-      } catch (err) {
-        console.warn('Conexión con base de datos no disponible, usando datos locales:', err);
-      }
-    };
-
-    syncWithSupabase();
   }, []);
 
-  useEffect(() => {
-    const fadeEls = document.querySelectorAll('.fade-in');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    fadeEls.forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, [clasificados]);
-
-  const handleVote = async (id, type) => {
+  const handleVote = (id, type) => {
+    let localVotes = {};
     try {
-      const res = await voteClasificado(id, type);
-      if (res && res.error) {
-        showToast(res.error, 'warning');
-        return;
-      }
+      const localVotesStr = localStorage.getItem('pes6_user_extra_votes');
+      if (localVotesStr) localVotes = JSON.parse(localVotesStr);
+    } catch (e) {}
 
-      showToast(type === 'like' ? '👍 Voto positivo registrado!' : '👎 Voto negativo registrado!', 'success');
-
-      setClasificados(prev => prev.map(c => {
-        if (c.id === id) {
-          return {
-            ...c,
-            likes: type === 'like' ? (c.likes || 0) + 1 : c.likes,
-            dislikes: type === 'dislike' ? (c.dislikes || 0) + 1 : c.dislikes
-          };
-        }
-        return c;
-      }));
-
-      setSelectedChampion(prev => {
-        if (prev && prev.id === id) {
-          return {
-            ...prev,
-            likes: type === 'like' ? (prev.likes || 0) + 1 : prev.likes,
-            dislikes: type === 'dislike' ? (prev.dislikes || 0) + 1 : prev.dislikes
-          };
-        }
-        return prev;
-      });
-    } catch (e) {
-      showToast('Ocurrió un error al registrar el voto.', 'warning');
+    const currentVote = localVotes[id] || { likes: 0, dislikes: 0 };
+    if (type === 'like') {
+      currentVote.likes = (currentVote.likes || 0) + 1;
+    } else {
+      currentVote.dislikes = (currentVote.dislikes || 0) + 1;
     }
+    localVotes[id] = currentVote;
+    try {
+      localStorage.setItem('pes6_user_extra_votes', JSON.stringify(localVotes));
+    } catch (e) {}
+
+    showToast(type === 'like' ? '👍 ¡Voto registrado!' : '👎 ¡Voto registrado!', 'success');
+
+    setClasificados(prev => prev.map(c => {
+      if (c.id === id) {
+        return {
+          ...c,
+          likes: type === 'like' ? (c.likes || 0) + 1 : c.likes,
+          dislikes: type === 'dislike' ? (c.dislikes || 0) + 1 : c.dislikes
+        };
+      }
+      return c;
+    }));
+
+    setSelectedChampion(prev => {
+      if (prev && prev.id === id) {
+        return {
+          ...prev,
+          likes: type === 'like' ? (prev.likes || 0) + 1 : prev.likes,
+          dislikes: type === 'dislike' ? (prev.dislikes || 0) + 1 : prev.dislikes
+        };
+      }
+      return prev;
+    });
   };
 
   // Build 16-slot array
