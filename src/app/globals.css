@@ -3293,16 +3293,7 @@ section { padding: 6rem 2rem; }
   font-size: 0.85rem;
   letter-spacing: 1px;
 }
-.kick-pill-badge {
-  background: rgba(83, 252, 24, 0.15);
-  color: #53fc18;
-  border: 1px solid rgba(83, 252, 24, 0.35);
-  font-size: 0.65rem;
-  font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 12px;
-  letter-spacing: 0.5px;
-}
+
 .kick-pill-arrow {
   color: #53fc18;
   font-weight: 900;

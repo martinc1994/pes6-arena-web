@@ -91,7 +91,6 @@ export default function Home() {
             <span className="kick-pill-logo">KICK</span>
             <span className="kick-pill-sep">·</span>
             <span className="kick-pill-name">VALENFULVO</span>
-            <span className="kick-pill-badge">REVIVÍ LA TRANSMISIÓN</span>
             <span className="kick-pill-arrow">→</span>
           </a>
         </div>
